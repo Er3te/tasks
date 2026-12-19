@@ -1,21 +1,27 @@
 import React, { useState } from "react";
+import { Form } from "react-bootstrap";
 
 export function CheckAnswer({
     expectedAnswer,
 }: {
     expectedAnswer: string;
 }): React.JSX.Element {
-    const [startingAnswer, setStartingAnswer] = useState<string>("");
+    const [answer, setAnswer] = useState<string>("");
+
     return (
         <div>
             <h3>Check Answer</h3>
-            <input
-                type="text"
-                value={startingAnswer}
-                onChange={(event) => {
-                    setStartingAnswer(event.target.value);
-                }}
-            />
+            <Form.Group controlId="formCheckAnswer">
+                <Form.Label>Answer:</Form.Label>
+                <Form.Control
+                    type="text"
+                    value={answer}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                        setAnswer(event.target.value);
+                    }}
+                />
+            </Form.Group>
+            <div>{answer === expectedAnswer ? "✔️" : "❌"}</div>
         </div>
     );
 }
